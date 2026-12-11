@@ -7,6 +7,7 @@ using Project.Api.Security;
 using Project.Core.Interfaces.Persistence;
 using Project.Core.Models;
 using Project.Data.Context;
+using Project.Data.Seed;
 using Project.Data.UnitOfWork;
 using Project.Service.Interfaces;
 using Project.Service.Services;
@@ -58,6 +59,9 @@ builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
 builder.Services.AddControllers();
 
 var app = builder.Build();
+
+// Tự động tạo tài khoản mẫu nếu database chưa có dữ liệu
+await DbSeeder.SeedAsync(app.Services);
 
 // Không bật UseHttpsRedirection ở local để máy ảo Android gọi HTTP (10.0.2.2) không bị lỗi SSL
 app.UseAuthentication();
