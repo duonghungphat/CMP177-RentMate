@@ -11,6 +11,10 @@ namespace Project.Data.Context
         {
         }
 
+        public DbSet<Category> Categories => Set<Category>();
+        public DbSet<Item> Items => Set<Item>();
+        public DbSet<ItemImage> ItemImages => Set<ItemImage>();
+
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);

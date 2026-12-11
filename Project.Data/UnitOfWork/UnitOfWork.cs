@@ -2,7 +2,9 @@ using System.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 using Project.Core.Interfaces.Persistence;
+using Project.Core.Models;
 using Project.Data.Context;
+using Project.Data.Repository;
 
 namespace Project.Data.UnitOfWork
 {
@@ -11,9 +13,16 @@ namespace Project.Data.UnitOfWork
         private readonly ApplicationDbContext _context;
         private IDbContextTransaction? _transaction;
 
+        public IRepository<Category> Categories { get; }
+        public IRepository<Item> Items { get; }
+        public IRepository<ItemImage> ItemImages { get; }
+
         public UnitOfWork(ApplicationDbContext context)
         {
             _context = context;
+            Categories = new Repository<Category>(_context);
+            Items = new Repository<Item>(_context);
+            ItemImages = new Repository<ItemImage>(_context);
         }
 
         public async Task<int> SaveChangesAsync()

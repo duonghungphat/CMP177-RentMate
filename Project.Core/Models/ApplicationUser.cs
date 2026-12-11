@@ -9,5 +9,7 @@ namespace Project.Core.Models
         public string? Adress {get; set;}
         public bool IsActive {get; set;} = true;
         public DateTime CreatedAt {get; set;} = DateTime.UtcNow;
+
+        public ICollection<Item> Items { get; set; } = new List<Item>();
     }
 }

@@ -62,7 +62,9 @@ class AuthService {
 
   static Future<void> logout() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.clear();
+    await prefs.remove('token');
+    await prefs.remove('fullName');
+    await prefs.remove('email');
   }
 
   static String _extractError(String body, String fallback) {
